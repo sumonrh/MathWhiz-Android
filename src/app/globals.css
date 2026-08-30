@@ -1,0 +1,87 @@
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body {
+  font-family: var(--font-pt-sans), sans-serif;
+}
+
+@layer base {
+  :root {
+    --background: 210 100% 98%;
+    --foreground: 222 47% 11%;
+    --card: 0 0% 100%;
+    --card-foreground: 222 47% 11%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 222 47% 11%;
+    --primary: 221 83% 53%;
+    --primary-foreground: 210 40% 98%;
+    --secondary: 210 40% 96%;
+    --secondary-foreground: 222 47% 11%;
+    --muted: 210 40% 96%;
+    --muted-foreground: 215 16% 47%;
+    --accent: 45 100% 55%;
+    --accent-foreground: 222 47% 11%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 214 32% 91%;
+    --input: 214 32% 91%;
+    --ring: 221 83% 53%;
+    --radius: 1rem;
+  }
+  .dark {
+    /* Tokyo Night Theme */
+    --background: 235 24% 13%; /* #1a1b26 */
+    --foreground: 228 87% 85%; /* #c0caf5 */
+    --card: 235 24% 16%; /* #1f2335 */
+    --card-foreground: 228 87% 85%;
+    --popover: 235 24% 16%;
+    --popover-foreground: 228 87% 85%;
+    --primary: 221 91% 72%; /* #7aa2f7 - Soft Blue */
+    --primary-foreground: 235 24% 13%;
+    --secondary: 230 23% 20%; /* #24283b */
+    --secondary-foreground: 228 87% 85%;
+    --muted: 230 23% 33%; /* #414868 */
+    --muted-foreground: 228 14% 66%; /* #9aa5ce */
+    --accent: 261 83% 78%; /* #bb9af7 - Soft Purple */
+    --accent-foreground: 235 24% 13%;
+    --destructive: 354 85% 68%; /* #f7768e */
+    --destructive-foreground: 235 24% 13%;
+    --border: 230 23% 25%;
+    --input: 230 23% 25%;
+    --ring: 221 91% 72%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground transition-colors duration-300;
+  }
+}
+
+@layer utilities {
+    @keyframes goal {
+        0% { transform: translate(0, 0) scale(1); }
+        100% { transform: translate(0, -90px) scale(0.5); }
+    }
+    .animate-goal {
+        animation: goal 1s ease-in forwards;
+    }
+    @keyframes miss {
+        0% { transform: translate(0, 0) scale(1) rotate(0deg); }
+        25% { transform: translate(40px, -60px) scale(0.8) rotate(90deg); }
+        50% { transform: translate(80px, -90px) scale(0.7) rotate(180deg); }
+        75% { transform: translate(120px, -60px) scale(0.6) rotate(270deg); }
+        100% { transform: translate(160px, 0) scale(0.5) rotate(360deg); opacity: 0; }
+    }
+    .animate-miss {
+        animation: miss 1s ease-out forwards;
+    }
+    .glass {
+      @apply bg-background/60 backdrop-blur-md border border-white/20 dark:border-white/10 shadow-xl;
+    }
+}
