@@ -1,5 +1,5 @@
 
-import type { Metadata } from 'next';
+import type { Metadata, Viewport } from 'next';
 import { PT_Sans } from 'next/font/google';
 import './globals.css';
 import { Toaster } from '@/components/ui/toaster';
@@ -16,6 +16,18 @@ const ptSans = PT_Sans({
 export const metadata: Metadata = {
   title: 'Math Whiz',
   description: 'An interactive platform for students to practice math.',
+  applicationName: 'Math Whiz',
+  icons: {
+    icon: [
+      { url: '/icon.svg', type: 'image/svg+xml' },
+      { url: '/favicon.ico', sizes: 'any' },
+    ],
+    apple: '/apple-icon.png',
+  },
+};
+
+export const viewport: Viewport = {
+  themeColor: '#1a1b26',
 };
 
 export default function RootLayout({
